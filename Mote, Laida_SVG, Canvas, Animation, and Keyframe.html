@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Part C Activity – Web Interactivity Demo</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 30px;
+        text-align: center;
+    }
+
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    /* ----------------------------------------------------
+         CSS TRANSITIONS
+    -----------------------------------------------------*/
+    .transition-box {
+        width: 150px;
+        height: 150px;
+        background: #3498db;
+        margin: 20px auto;
+        border-radius: 12px;
+        transition: 
+            transform 1s ease,
+            background 1s ease;
+    }
+
+    /* ----------------------------------------------------
+        CSS KEYFRAME ANIMATION
+    -----------------------------------------------------*/
+    .animation-box {
+        width: 150px;
+        height: 150px;
+        margin: 25px auto;
+        background: #28b463;
+        border-radius: 12px;
+        animation: pulse 1.3s infinite ease-in-out;
+        cursor: pointer;
+    }
+
+    @keyframes pulse {
+        0%   { transform: scale(1); }
+        50%  { transform: scale(1.25); }
+        100% { transform: scale(1); }
+    }
+
+    /* Canvas + container style */
+    #canvasBox {
+        margin: 30px auto;
+        border: 3px solid #555;
+        width: fit-content;
+        padding: 12px;
+        background: white;
+    }
+
+    #message {
+        font-size: 17px;
+        margin-top: 15px;
+        color: #444;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>PART C — Example of SVG, Canvas, Transitions & Keyframes</h1>
+
+<p>Click, hover, double click or press buttons to see behaviors.</p>
+
+<!-- ==================== SVG EXAMPLE ====================== -->
+<svg width="300" height="300">
+    <circle 
+        id="svgCircle"
+        cx="150"
+        cy="150"
+        r="60"
+        fill="#e74c3c"
+        stroke="#333"
+        stroke-width="4"
+    />
+</svg>
+
+<br>
+<p id="message">Try interacting with the shapes.</p>
+
+<hr>
+
+<!-- ==================== CANVAS ====================== -->
+<div id="canvasBox">
+    <canvas id="canvas" width="300" height="200"></canvas>
+</div>
+
+<button id="drawRectBtn">Draw Rectangle</button>
+<button id="drawCircleBtn">Draw Circle</button>
+
+
+<hr>
+
+<!-- ==================== TRANSITION BOX ====================== -->
+<div class="transition-box" id="box"></div>
+<button onclick="animateBox()">Animate Box</button>
+<button onclick="resetBox()">Reset</button>
+
+<hr>
+
+<!-- ==================== ANIMATED KEYFRAME BOX ====================== -->
+<p>Click the green box to pause/resume animation</p>
+<div class="animation-box" id="keyBox"></div>
+
+
+
+
+
+
+<script>
+/* =========================================================
+             SVG Interaction Example
+=========================================================*/
+const circle = document.getElementById("svgCircle");
+const msg = document.getElementById("message");
+
+circle.addEventListener("click", () => {
+    msg.textContent = "You CLICKED the SVG Circle!";
+    circle.style.fill = "#f1c40f";
+});
+
+circle.addEventListener("dblclick", () => {
+    msg.textContent = "You DOUBLE-CLICKED the SVG Circle. Size enlarged!";
+    circle.setAttribute("r", 90);
+});
+
+circle.addEventListener("mouseenter", () => {
+    msg.textContent = "You changed the stroke color!";
+    circle.style.stroke = "#16a085";
+});
+
+circle.addEventListener("mouseleave", () => {
+    msg.textContent = "SVG returned to default appearance.";
+    circle.style.stroke = "#333";
+    circle.setAttribute("r", 60);
+});
+
+/* =========================================================
+            CANVAS Drawing Example
+=========================================================*/
+const canvas = document.getElementById("canvas");
+const pen = canvas.getContext("2d");
+
+document.getElementById("drawRectBtn").onclick = () => {
+    pen.fillStyle = "#9b59b6";
+    pen.fillRect(20, 20, 120, 80);
+    msg.textContent = "Canvas Rectangle Drawn!";
+};
+
+document.getElementById("drawCircleBtn").onclick = () => {
+    pen.beginPath();
+    pen.arc(220, 100, 40, 0, Math.PI * 2);
+    pen.fillStyle = "#2ecc71";
+    pen.fill();
+    msg.textContent = "Canvas Circle Drawn!";
+};
+
+
+
+/* =========================================================
+                CSS TRANSITION Trigger
+=========================================================*/
+const box = document.getElementById("box");
+function animateBox() {
+    box.style.transform = "rotate(360deg) scale(1.4)";
+    box.style.background = "#1abc9c";
+}
+
+function resetBox() {
+    box.style.transform = "rotate(0deg) scale(1)";
+    box.style.background = "#3498db";
+    msg.textContent = "Box Reset to Original State.";
+}
+
+/* =========================================================
+              KEYFRAME Animation Control
+=========================================================*/
+const keyBox = document.getElementById("keyBox");
+let paused = false;
+
+keyBox.onclick = () => {
+    if (!paused) {
+        keyBox.style.animationPlayState = "paused";
+        msg.textContent = "Animation Paused!";
+        paused = true;
+    } else {
+        keyBox.style.animationPlayState = "running";
+        msg.textContent = "Animation Resumed!";
+        paused = false;
+    }
+};
+</script>
+
+</body>
+</html>
